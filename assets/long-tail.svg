@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 200" width="472" height="200" role="img" aria-label="训练样本数量的长尾分布示意图">
+  <defs>
+    <linearGradient id="bars" gradientUnits="userSpaceOnUse" x1="22" x2="446">
+      <stop stop-color="#145eee"/><stop offset=".36" stop-color="#5b9ffd"/><stop offset=".8" stop-color="#2298ab"/><stop offset="1" stop-color="#008577"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="#d2e1f3">
+    <path d="M18 174.5H455"/>
+    <path stroke-dasharray="4 5" d="M18 132H455M18 90H455M18 48H455"/>
+  </g>
+  <g fill="url(#bars)">
+    <rect x="22" y="47.00" width="11" height="127.00" rx="3.00"/>
+    <rect x="40" y="81.29" width="11" height="92.71" rx="3.00"/>
+    <rect x="58" y="105.42" width="11" height="68.58" rx="3.00"/>
+    <rect x="76" y="121.68" width="11" height="52.32" rx="3.00"/>
+    <rect x="94" y="132.34" width="11" height="41.66" rx="3.00"/>
+    <rect x="112" y="140.73" width="11" height="33.27" rx="3.00"/>
+    <rect x="130" y="147.08" width="11" height="26.92" rx="3.00"/>
+    <rect x="148" y="151.90" width="11" height="22.10" rx="3.00"/>
+    <rect x="166" y="154.95" width="11" height="19.05" rx="3.00"/>
+    <rect x="184" y="157.49" width="11" height="16.51" rx="3.00"/>
+    <rect x="202" y="159.78" width="11" height="14.22" rx="3.00"/>
+    <rect x="220" y="161.30" width="11" height="12.70" rx="3.00"/>
+    <rect x="238" y="162.82" width="11" height="11.18" rx="3.00"/>
+    <rect x="256" y="164.09" width="11" height="9.91" rx="3.00"/>
+    <rect x="274" y="165.36" width="11" height="8.64" rx="3.00"/>
+    <rect x="292" y="166.63" width="11" height="7.37" rx="3.00"/>
+    <rect x="310" y="167.65" width="11" height="6.35" rx="3.00"/>
+    <rect x="328" y="168.41" width="11" height="5.59" rx="2.79"/>
+    <rect x="346" y="169.43" width="11" height="4.57" rx="2.29"/>
+    <rect x="364" y="170.19" width="11" height="3.81" rx="1.91"/>
+    <rect x="382" y="170.95" width="11" height="3.05" rx="1.52"/>
+    <rect x="400" y="171.71" width="11" height="2.29" rx="1.14"/>
+    <rect x="418" y="172.22" width="11" height="1.78" rx="0.89"/>
+    <rect x="436" y="172.73" width="11" height="1.27" rx="0.64"/>
+  </g>
+  <path d="M440 164V119Q440 112 433 112H404" stroke="#0c8f87" fill="none" stroke-width="1.5"/>
+  <circle cx="440" cy="172.5" r="4" fill="#008577"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="550">
+    <text fill="#1356c5" x="19" y="32">家猫　<tspan font-size="24" font-weight="700">500</tspan> 张</text>
+    <text fill="#007169" text-anchor="end" x="395" y="118">雪豹　<tspan font-size="24" font-weight="700">5</tspan> 张</text>
+  </g>
+</svg>

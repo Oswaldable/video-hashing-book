@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>视频大数据高效表征与检索：哈希学习技术探索</title>
+  <meta name="description" content="陈勇、张德、林宙辰、李学龙著，清华大学出版社出版。“十四五”国家重点图书出版规划项目，国家出版基金项目。在线试读官方样章，体验视频哈希检索实验，获取配套代码。">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="视频大数据高效表征与检索：哈希学习技术探索">
+  <meta property="og:description" content="从图像哈希、声视融合到电影推荐，探索如何用简短的二进制编码检索相似视频。">
+  <meta property="og:image" content="https://oswaldable.github.io/video-hashing-book/assets/frames.webp">
+  <meta property="og:type" content="book">
+  <meta property="book:isbn" content="9787302730767">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css?v=1c48c6186f69">
+  <link rel="stylesheet" href="learn.css?v=6dad6999f547">
+  <script src="catalog.js?v=e74f4cf6987b" defer></script>
+  <script src="app.js?v=0ed3bd2a9aaf" defer></script>
+  <script src="lab.js?v=73911a6e78df" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <defs>
+      <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9.2 4 5 4 2.4 4.7v14.6c3.1-.9 6.5-.7 9.6 1 3-1.7 6.5-1.9 9.6-1V4.7C19 4 14.8 4 12 6Zm0 0v14.3"/></symbol>
+      <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.26.8-.58v-2.18c-3.26.7-3.95-1.4-3.95-1.4-.53-1.36-1.3-1.72-1.3-1.72-1.06-.72.08-.7.08-.7 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.74 1.27 3.42.97.1-.76.4-1.28.74-1.57-2.6-.3-5.34-1.3-5.34-5.79 0-1.28.46-2.33 1.21-3.15-.12-.3-.52-1.49.12-3.11 0 0 .99-.32 3.22 1.2a11.23 11.23 0 0 1 5.87 0c2.24-1.52 3.22-1.2 3.22-1.2.65 1.62.24 2.81.12 3.1a4.54 4.54 0 0 1 1.21 3.16c0 4.5-2.74 5.5-5.35 5.8.43.36.8 1.07.8 2.18v3.2c0 .32.21.7.81.59A11.71 11.71 0 0 0 12 .6Z"/></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="m10 8.2 5.7 3.8-5.7 3.8z" stroke-width="1" fill="currentColor"/></symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M10 9v6m4-6v6"/></symbol>
+      <symbol id="search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="7.5"/><path d="m16.4 16.4 5 5"/></symbol>
+      <symbol id="list" viewBox="0 0 24 24"><path d="M8.5 5.4H21m-12.5 6.6H21m-12.5 6.6H21M3 5.4h.6M3 12h.6M3 18.6h.6"/></symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path d="M9.5 5.8 16 12l-6.5 6.2"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3.2 12h17.6M14 5.2l6.8 6.8-6.8 6.8"/></symbol>
+      <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5.5 5.5 13 13m0-13-13 13"/></symbol>
+      <symbol id="menu" viewBox="0 0 24 24"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></symbol>
+      <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8.5" y="8" width="12" height="13" rx="2"/><path d="M5 16.2A2 2 0 0 1 3.3 14V5A2 2 0 0 1 5.4 3h8a2 2 0 0 1 2 1.9"/></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="M3.6 10a8.4 8.4 0 1 1 1.3 7M3.6 4v6h6"/></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    </defs>
+  </svg>
+  <a class="skip" href="#chapters">跳至在线试读</a>
+  <header class="header">
+    <div class="wrap header-row">
+      <a class="brand" href="#home"><img src="assets/mark.svg" width="39" height="39" alt="">视频哈希学习</a>
+      <nav id="nav" aria-label="主导航">
+        <a href="#home" aria-current="location">首页</a>
+        <a href="#chapters">在线试读</a>
+        <a href="#lab">哈希检索实验</a>
+        <a href="#resources">配套资源</a>
+        <a href="#about">关于本书</a>
+        <a href="#authors">作者简介</a>
+      </nav>
+      <div class="header-actions">
+        <button class="search-open" data-catalog="search" aria-label="搜索章节" title="搜索章节（Ctrl / ⌘ K）"><svg class="icon"><use href="#search"/></svg><span>搜索章节</span><kbd>⌘ K</kbd></button>
+        <a class="icon-btn github" href="https://github.com/Oswaldable/video-hashing-book" target="_blank" rel="noopener" aria-label="在 GitHub 查看本站源码" title="GitHub"><svg class="icon"><use href="#github"/></svg></a>
+        <button id="nav-toggle" class="icon-btn" aria-expanded="false" aria-controls="nav" aria-label="打开导航"><svg class="icon"><use href="#menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="home" class="hero" aria-labelledby="title">
+      <div class="grid-field" aria-hidden="true"></div>
+      <svg class="flow" aria-hidden="true" viewBox="0 0 1440 500" preserveAspectRatio="none"></svg>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <div class="recognition">
+            <a href="https://www.tup.tsinghua.edu.cn/bookscenter/book_11454001.html" target="_blank" rel="noopener">
+              <svg aria-hidden="true" width="22" height="24" viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round">
+                <path d="M7.1 14.1 5.7 24 12 20.7 18.3 24 17 14.1"/><circle cx="12" cy="9.5" r="8" fill="#fff9eb"/>
+                <path d="m12 4.6 1.5 3.1 3.5.5-2.5 2.4.6 3.4-3.1-1.6L8.9 14l.6-3.4L7 8.2l3.5-.5z" stroke="none" fill="currentColor"/>
+              </svg>“十四五”国家重点图书出版规划项目</a>
+            <a href="https://www.tup.tsinghua.edu.cn/bookscenter/bookeditorsay?id=11454001" target="_blank" rel="noopener">国家出版基金项目</a>
+          </div>
+          <h1 id="title"><span>视频大数据</span><span>高效表征与检索</span><span class="subtitle">哈希学习技术探索</span></h1>
+          <div class="credits">
+            <a class="writers" href="#authors" aria-label="查看陈勇、张德、林宙辰、李学龙的作者简介">陈勇<span>张德</span><span>林宙辰</span><span>李学龙</span><small>著</small></a>
+            <a href="https://www.tup.tsinghua.edu.cn/bookscenter/book_11454001.html" target="_blank" rel="noopener">清华大学出版社</a>
+          </div>
+          <div class="hero-actions">
+            <a class="btn primary" id="read-start" href="#chapters"><svg class="icon"><use href="#book"/></svg><span>在线试读</span></a>
+            <button class="btn ghost" data-demo><svg class="icon"><use href="#play"/></svg>检索演示</button>
+          </div>
+        </div>
+        <button class="hero-art" aria-label="播放视频哈希检索原理演示" data-demo>
+          <img src="assets/frames.webp" fetchpriority="high" width="1536" height="1024" alt="雪山视频的连续画面逐渐变为二进制编码">
+          <span class="halo"></span>
+        </button>
+      </div>
+    </section>
+
+    <section id="chapters" class="wrap block preview" aria-labelledby="preview-title">
+      <div class="block-head">
+        <h2 id="preview-title">在线试读</h2>
+        <button class="text-link push" data-catalog="list"><svg class="icon"><use href="#list"/></svg>全书目录</button>
+      </div>
+      <div class="sample">
+        <div class="sample-copy">
+          <h3><span>第 5 章</span>长尾哈希学习</h3>
+          <p>如果训练集中有 500 张家猫照片，却只有 5 张雪豹照片，检索系统还能认出雪豹吗？这一章从样本数量的差距出发，讨论怎样让少见的类别也能被准确检索。</p>
+          <div class="sample-action">
+            <a class="btn primary" id="sample-link" href="https://www.tup.tsinghua.edu.cn/upload/books/yz/114540-01.pdf" target="_blank" rel="noopener">试读第 5 章<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            <span>清华大学出版社提供<br>PDF · 30 页</span>
+          </div>
+        </div>
+        <figure class="distribution">
+          <img src="assets/long-tail.svg" width="472" height="200" alt="示意图。24 个类别的样本数从多到少排列，家猫有 500 张，雪豹只有 5 张。">
+          <figcaption>各类别的训练图像数量（示意）</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="lab" class="lab block">
+      <div class="wrap">
+        <div class="block-head">
+          <h2>视频哈希检索实验</h2>
+          <button class="text-link push" data-demo><svg class="icon"><use href="#play"/></svg>检索原理演示</button>
+        </div>
+        <div class="experiment">
+          <div class="query">
+            <h3>哪段视频最相似？</h3>
+            <p>选择一幅画面，翻转哈希码中的任意一位，看看汉明距离和检索排名怎样变化。</p>
+            <div id="queries" role="group" aria-label="选择查询画面"></div>
+            <div class="query-label">查询哈希码<button id="reset-bits" class="text-link"><svg class="icon"><use href="#reset"/></svg>重置</button></div>
+            <div id="query-code" role="group" aria-label="点击数字翻转对应的位"></div>
+            <p class="note">实验使用预设的 8 位编码。<button id="show-photos" aria-haspopup="dialog">照片来源</button></p>
+          </div>
+          <div class="results">
+            <div class="rank-title"><h3>检索结果</h3><span>按汉明距离从小到大排列</span></div>
+            <div id="rankings"></div>
+            <p class="difference" id="difference" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resources" class="wrap block">
+      <div class="block-head">
+        <h2>配套资源</h2>
+        <div class="filters push" role="group" aria-label="按资源类型筛选">
+          <button aria-pressed="true" data-filter="0">全部</button>
+          <button aria-pressed="false" data-filter="3">图像哈希</button>
+          <button aria-pressed="false" data-filter="4">视频哈希</button>
+        </div>
+      </div>
+      <div id="repos"></div>
+    </section>
+    <section id="about" class="block">
+      <div class="wrap book-info">
+        <a class="cover" href="https://www.tup.tsinghua.edu.cn/bookscenter/book_11454001.html" target="_blank" rel="noopener">
+          <span>视频大数据<br>高效表征与检索<small>哈希学习技术探索</small></span>
+          <img loading="lazy" width="460" height="620" src="https://www.tup.tsinghua.edu.cn/upload/bigbookimg/114540-01.jpg" alt="本书封面，前往清华大学出版社">
+        </a>
+        <div class="info">
+          <h2>关于本书</h2>
+          <h3>视频大数据高效表征与检索：哈希学习技术探索</h3>
+          <p>在海量视频中，怎样用很少的存储空间快速找出内容相似的片段？本书从图像哈希讲起，逐步引入关键帧、音频与时序建模，最后以电影推荐系统为例，串起从学习二进制编码到实际检索的全过程。</p>
+          <p>陈勇、张德、林宙辰、李学龙 著<br>丛书《图像图形智能处理理论与技术前沿》<br>清华大学出版社　2026 年 12 月　第 1 版<br>ISBN 978-7-302-73076-7</p>
+          <div class="book-links">
+            <a class="btn primary" href="https://www.tup.tsinghua.edu.cn/upload/books/yz/114540-01.pdf" target="_blank" rel="noopener"><svg class="icon"><use href="#book"/></svg>第 5 章样章（PDF）</a>
+            <a class="text-link" href="https://www.tup.tsinghua.edu.cn/bookscenter/book_11454001.html" target="_blank" rel="noopener">出版社书页<svg class="icon"><use href="#external"/></svg></a>
+            <button class="text-link" id="cite-open"><svg class="icon"><use href="#copy-icon"/></svg>引用本书</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="authors" class="wrap block" aria-labelledby="author-title">
+      <div class="block-head">
+        <h2 id="author-title">作者简介</h2>
+        <a class="text-link push" target="_blank" rel="noopener" href="https://github.com/Oswaldable/video-hashing-book/blob/main/SOURCES.md">资料来源<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+      <div class="biographies">
+        <article class="bio">
+          <div class="portrait"><img src="assets/authors/yong-chen.webp" alt="陈勇" width="310" height="398" loading="lazy"></div>
+          <div class="identity">
+            <h3>陈勇<span lang="en">Yong Chen</span></h3>
+            <p>多媒体检索与哈希学习</p>
+          </div>
+          <p>北京邮电大学计算机学院副教授、博士生导师。获北京航空航天大学博士学位，曾在北京大学从事博士后研究，主要研究图像、文本和视频的跨模态检索。</p>
+          <div class="profiles">
+            <a href="https://bupt.teacher.360eol.com/teacherBasic/preview?teacherId=27789" target="_blank" rel="noopener">北邮导师主页<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </article>
+        <article class="bio">
+          <div class="portrait"><img src="assets/authors/dell-zhang.webp" alt="张德" width="460" height="460" loading="lazy"></div>
+          <div class="identity">
+            <h3>张德<span lang="en">Dell Zhang</span></h3>
+            <p>信息检索与数据挖掘</p>
+          </div>
+          <p>获东南大学计算机科学博士学位，曾在伦敦大学伯贝克学院任教，在汤森路透实验室从事应用研究。关注如何利用机器学习组织信息、改进搜索结果。</p>
+          <div class="profiles">
+            <a href="https://github.com/dell-zhang" target="_blank" rel="noopener">GitHub 个人主页<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </article>
+        <article class="bio">
+          <div class="portrait"><img src="assets/authors/zhouchen-lin.webp" alt="林宙辰" width="520" height="694" loading="lazy"></div>
+          <div class="identity">
+            <h3>林宙辰<span lang="en">Zhouchen Lin</span></h3>
+            <p>机器学习与数值优化</p>
+          </div>
+          <p>北京大学智能学院教授、ZERO 实验室负责人，获北京大学理学博士学位。研究领域包括机器学习、模式识别和计算机视觉，关注深度网络的结构设计与优化。</p>
+          <div class="profiles">
+            <a href="https://zhouchenlin.github.io/" target="_blank" rel="noopener">学术主页<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </article>
+        <article class="bio">
+          <div class="portrait"><img src="assets/authors/xuelong-li.webp" alt="李学龙" width="520" height="648" loading="lazy"></div>
+          <div class="identity">
+            <h3>李学龙<span lang="en">Xuelong Li</span></h3>
+            <p>图像处理与智能光电</p>
+          </div>
+          <p>中国电信人工智能研究院（TeleAI）院长。曾创建西北工业大学光电与智能研究院、中国科学院西安光机所光学影像分析与学习中心，研究图像与信号处理及成像技术。</p>
+          <div class="profiles">
+            <a href="https://renshi.nwpu.edu.cn/info/1375/4602.htm" target="_blank" rel="noopener">西北工业大学简介<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">
+    <span>《视频大数据高效表征与检索》配套网站</span>
+    <a href="#home">回到顶部 ↑</a>
+  </div></footer>
+
+  <dialog id="catalog" aria-labelledby="catalog-title">
+    <div class="dialog-title"><h2 id="catalog-title">全书目录</h2><button class="icon-btn" data-close aria-label="关闭目录"><svg class="icon"><use href="#close"/></svg></button></div>
+    <label class="query-box"><svg class="icon"><use href="#search"/></svg><input id="search-input" type="search" placeholder="搜索章号、章名或算法" aria-label="搜索章号、章名或算法" autocomplete="off"></label>
+    <div id="matches" aria-live="polite"></div>
+    <a class="publisher-toc" href="https://www.tup.tsinghua.edu.cn/bookscenter/bookcatalog?id=11454001" target="_blank" rel="noopener">在出版社官网查看详细目录<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+  </dialog>
+  <dialog id="photo-sources" aria-labelledby="photo-title">
+    <div class="dialog-title"><h2 id="photo-title">实验照片来源</h2><button class="icon-btn" data-close aria-label="关闭照片来源"><svg class="icon"><use href="#close"/></svg></button></div>
+    <div class="photo-list">
+    <p>点击照片标题可查看 Wikimedia Commons 原图。本站将照片缩小并转换为 WebP，按版面比例显示，沿用各自的许可。</p>
+    <ul>
+      <li><img width="70" height="44" loading="lazy" alt="" src="assets/lab/mountain.webp">
+        <div><a href="https://commons.wikimedia.org/wiki/File:Kawaguchiko,_Part_II_-_Kawaguchiko6805.jpg" target="_blank" rel="noopener">河口湖畔的富士山<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><small>lumoplank　<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></small></div></li>
+      <li><img width="70" height="44" loading="lazy" alt="" src="assets/lab/sailboat.webp">
+        <div><a href="https://commons.wikimedia.org/wiki/File:White_Sailing_Boat.jpg" target="_blank" rel="noopener">海面上扬起白帆的帆船<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><small>Andrew Malone　<a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></small></div></li>
+      <li><img width="70" height="44" loading="lazy" alt="" src="assets/lab/city.webp">
+        <div><a href="https://commons.wikimedia.org/wiki/File:Pudong_skyline_at_dusk.jpg" target="_blank" rel="noopener">黄昏时的上海浦东<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><small>Lloyd Tudor　<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></div></li>
+      <li><img width="70" height="44" loading="lazy" alt="" src="assets/lab/peak.webp">
+        <div><a href="https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Lake_Kawaguchi.jpg" target="_blank" rel="noopener">日光下的富士山和河口湖<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><small>Subramaniam K V　<a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a></small></div></li>
+      <li><img width="70" height="44" loading="lazy" alt="" src="assets/lab/forest.webp">
+        <div><a href="https://commons.wikimedia.org/wiki/File:Gro%C3%9Fer_Feldberg,_fir_forest_above_clouds.jpg" target="_blank" rel="noopener">德国大费尔德山上的云杉林<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><small>Gerda Arendt　<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></small></div></li>
+      <li><img width="70" height="44" loading="lazy" alt="" src="assets/lab/bay.webp">
+        <div><a href="https://commons.wikimedia.org/wiki/File:Sailing_Ship_near_Blue_Lagoon,_Malta.jpg" target="_blank" rel="noopener">马耳他蓝湖附近的帆船<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><small>larrylurex　<a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></small></div></li>
+      <li><img width="70" height="44" loading="lazy" alt="" src="assets/lab/night.webp">
+        <div><a href="https://commons.wikimedia.org/wiki/File:Pudong_night_skyline_viewed_from_the_Bund_in_Shanghai_(41199899084).jpg" target="_blank" rel="noopener">从外滩望向浦东的夜景<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><small>David Zhang from Canada　<a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener">CC BY-SA 2.0</a></small></div></li>
+      <li><img width="70" height="44" loading="lazy" alt="" src="assets/lab/fuji-meadow.webp">
+        <div><a href="https://commons.wikimedia.org/wiki/File:Kawaguchiko,_Part_I_-_Kawaguchiko6814.jpg" target="_blank" rel="noopener">秋日河口湖畔的草地和富士山<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><small>lumoplank　<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></small></div></li>
+      <li><img width="70" height="44" loading="lazy" alt="" src="assets/lab/fuji-shore.webp">
+        <div><a href="https://commons.wikimedia.org/wiki/File:Kawaguchiko,_Part_III_-_Kawaguchiko6782.jpg" target="_blank" rel="noopener">河口湖的山林与富士山倒影<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><small>lumoplank　<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></small></div></li>
+    </ul>
+    </div>
+  </dialog>
+  <dialog id="movie" aria-labelledby="demo-title">
+    <div class="dialog-title"><h2 id="demo-title">一段视频如何找到相似片段？</h2><button class="icon-btn" data-close aria-label="关闭演示"><svg class="icon"><use href="#close"/></svg></button></div>
+    <div class="stage"></div>
+    <div class="timeline" aria-label="选择演示步骤"></div>
+    <div class="movie-tools">
+      <button id="play-control" class="text-link"></button>
+      <a href="#lab" class="btn primary">动手试一试<svg class="icon"><use href="#arrow"/></svg></a>
+    </div>
+  </dialog>
+  <dialog id="citation" aria-labelledby="cite-title">
+    <div class="dialog-title"><h2 id="cite-title">引用本书</h2><button class="icon-btn" data-close aria-label="关闭引用"><svg class="icon"><use href="#close"/></svg></button></div>
+    <div class="cite-content">
+      <div class="filters" role="group" aria-label="引用格式"><button aria-pressed="true">GB/T 7714—2025</button><button aria-pressed="false">BibTeX</button></div>
+      <pre id="ref-text"></pre>
+      <button id="copy" class="btn primary" aria-live="polite">复制引用</button>
+      <a href="assets/video-hashing.bib" class="text-link" download><svg class="icon"><use href="#down"/></svg>下载 BibTeX</a>
+    </div>
+  </dialog>
+</body>
+</html>

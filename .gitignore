@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+
+# Keep private working copies and manuscript files out of the preview.
+reading/
+edition/
+guide.js
+contents.js
+*.tex
+*.pdf
+*.bundle
+*.zip
