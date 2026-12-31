@@ -9,7 +9,7 @@
 | 陈勇 | [北京邮电大学导师主页](https://bupt.teacher.360eol.com/teacherBasic/preview?teacherId=27789) | [清华大学出版社](https://www.tup.tsinghua.edu.cn/bookscenter/bookauthorbrief?id=11454001) |
 | 张德 | [Dell Zhang 的 GitHub 个人主页](https://github.com/dell-zhang) | [SIAM](https://www.siam.org/publications/siam-news/authors/dell-zhang/)、[南京大学计算机学院](https://cs.nju.edu.cn/82/7a/c1659a33402/pagem.htm) |
 | 林宙辰 | [林宙辰个人主页，2025 年照片](https://zhouchenlin.github.io/) | [北京大学智能学院](https://sai.pku.edu.cn/info/1362/2245.htm) |
-| 李学龙 | [西北工业大学人力资源部](https://renshi.nwpu.edu.cn/info/1375/4602.htm) | [中国电信人工智能研究院院长简介（英文）](https://www.teleai.com.cn/product/AboutTeleAI_en#:~:text=Prof.%20Dr.%20Xuelong%20Li) |
+| 李学龙 | [西北工业大学人力资源部](https://renshi.nwpu.edu.cn/info/1375/4602.htm) | [中国电信人工智能研究院院长简介](https://www.teleai.com.cn/product/AboutTeleAI_en#:~:text=Prof.%20Dr.%20Xuelong%20Li) |
 
 ## 视频哈希检索示例与原理演示
 

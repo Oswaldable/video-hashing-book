@@ -20,6 +20,8 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 ::selection{background:#cce4ff;color:#073776}
 [hidden]{display:none!important}
 .wrap{width:min(var(--measure),88%);margin-inline:auto}
+.header-row,.hero-inner{--measure:1320px}
+#authors{--measure:1280px}
 .icon{display:block;flex:none;width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .symbols{position:absolute;width:0;height:0;overflow:hidden}
 .icon-btn,.text-link,.btn,.brand{display:inline-flex;align-items:center;justify-content:center;gap:.46em;white-space:nowrap}
