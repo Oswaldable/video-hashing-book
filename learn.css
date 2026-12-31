@@ -30,7 +30,6 @@ dialog::backdrop{background:#0f224760;backdrop-filter:blur(5px)}
 .cite-content .text-link{margin-left:23px}
 
 /* The interactive Hamming distance exercise */
-.lab{background:var(--light)}
 .experiment{background:#fff;border:1px solid #e0eaf8;border-radius:23px;display:grid;grid-template-columns:44% 56%}
 .query,.results{padding:clamp(25px,3.1vw,45px);min-width:0}
 .results{border-left:1px solid var(--line)}

@@ -2,16 +2,16 @@
 
 ## 四位作者
 
-照片取自下列个人或院校页面。肖像随网页等比例缩放显示，保留原始人物与背景。照片权利归原权利人所有。
+四位作者的职务、研究领域与联系邮箱根据本书作者资料更新。照片取自下列个人或院校页面。肖像随网页等比例缩放显示，保留原始人物与背景。照片权利归原权利人所有。
 
-| 作者 | 照片出处 | 简介参考 |
+| 作者 | 照片出处 | 相关资料 |
 | --- | --- | --- |
 | 陈勇 | [北京邮电大学导师主页](https://bupt.teacher.360eol.com/teacherBasic/preview?teacherId=27789) | [清华大学出版社](https://www.tup.tsinghua.edu.cn/bookscenter/bookauthorbrief?id=11454001) |
 | 张德 | [Dell Zhang 的 GitHub 个人主页](https://github.com/dell-zhang) | [SIAM](https://www.siam.org/publications/siam-news/authors/dell-zhang/)、[南京大学计算机学院](https://cs.nju.edu.cn/82/7a/c1659a33402/pagem.htm) |
 | 林宙辰 | [林宙辰个人主页，2025 年照片](https://zhouchenlin.github.io/) | [北京大学智能学院](https://sai.pku.edu.cn/info/1362/2245.htm) |
-| 李学龙 | [西北工业大学人力资源部](https://renshi.nwpu.edu.cn/info/1375/4602.htm) | [复旦大学](https://iipl.fudan.edu.cn/70/bb/c45241a684219/page.htm) |
+| 李学龙 | [西北工业大学人力资源部](https://renshi.nwpu.edu.cn/info/1375/4602.htm) | [中国电信人工智能研究院院长简介（英文）](https://www.teleai.com.cn/product/AboutTeleAI_en#:~:text=Prof.%20Dr.%20Xuelong%20Li) |
 
-## 交互实验与原理演示
+## 视频哈希检索示例与原理演示
 
 实拍照片来自 Wikimedia Commons。网页使用缩小的 WebP 副本，按版面比例显示局部，各图保留所列原许可。文件位于 `assets/lab`。演示第一步用河口湖的三幅照片示意关键帧，第二幅与“雪山”查询共用。二进制码为教学示例。
 

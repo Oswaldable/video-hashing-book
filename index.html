@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>视频大数据高效表征与检索：哈希学习技术探索</title>
-  <meta name="description" content="陈勇、张德、林宙辰、李学龙著，清华大学出版社出版。“十四五”国家重点图书出版规划项目，国家出版基金项目。在线试读官方样章，体验视频哈希检索实验，获取配套代码。">
+  <meta name="description" content="陈勇、张德、林宙辰、李学龙著，清华大学出版社出版。“十四五”国家重点图书出版规划项目，国家出版基金项目。查看内容简介与试读、全书目录、配套资源和视频哈希检索示例。">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="视频大数据高效表征与检索：哈希学习技术探索">
   <meta property="og:description" content="从图像哈希、声视融合到电影推荐，探索如何用简短的二进制编码检索相似视频。">
@@ -12,8 +12,8 @@
   <meta property="og:type" content="book">
   <meta property="book:isbn" content="9787302730767">
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
-  <link rel="stylesheet" href="style.css?v=1c48c6186f69">
-  <link rel="stylesheet" href="learn.css?v=6dad6999f547">
+  <link rel="stylesheet" href="style.css?v=8e0768bce83f">
+  <link rel="stylesheet" href="learn.css?v=cee26055a994">
   <script src="catalog.js?v=e74f4cf6987b" defer></script>
   <script src="app.js?v=0ed3bd2a9aaf" defer></script>
   <script src="lab.js?v=73911a6e78df" defer></script>
@@ -29,6 +29,7 @@
       <symbol id="list" viewBox="0 0 24 24"><path d="M8.5 5.4H21m-12.5 6.6H21m-12.5 6.6H21M3 5.4h.6M3 12h.6M3 18.6h.6"/></symbol>
       <symbol id="next" viewBox="0 0 24 24"><path d="M9.5 5.8 16 12l-6.5 6.2"/></symbol>
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M3.2 12h17.6M14 5.2l6.8 6.8-6.8 6.8"/></symbol>
+      <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
       <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6.5 5H19v12.5"/></symbol>
       <symbol id="close" viewBox="0 0 24 24"><path d="m5.5 5.5 13 13m0-13-13 13"/></symbol>
       <symbol id="menu" viewBox="0 0 24 24"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></symbol>
@@ -38,15 +39,15 @@
       <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
     </defs>
   </svg>
-  <a class="skip" href="#chapters">跳至在线试读</a>
+  <a class="skip" href="#chapters">跳至内容简介与试读</a>
   <header class="header">
     <div class="wrap header-row">
       <a class="brand" href="#home"><img src="assets/mark.svg" width="39" height="39" alt="">视频哈希学习</a>
       <nav id="nav" aria-label="主导航">
         <a href="#home" aria-current="location">首页</a>
-        <a href="#chapters">在线试读</a>
-        <a href="#lab">哈希检索实验</a>
+        <a href="#chapters">内容简介与试读</a>
         <a href="#resources">配套资源</a>
+        <a href="#lab">视频哈希检索示例</a>
         <a href="#about">关于本书</a>
         <a href="#authors">作者简介</a>
       </nav>
@@ -77,7 +78,7 @@
             <a href="https://www.tup.tsinghua.edu.cn/bookscenter/book_11454001.html" target="_blank" rel="noopener">清华大学出版社</a>
           </div>
           <div class="hero-actions">
-            <a class="btn primary" id="read-start" href="#chapters"><svg class="icon"><use href="#book"/></svg><span>在线试读</span></a>
+            <a class="btn primary" id="read-start" href="#chapters"><svg class="icon"><use href="#book"/></svg><span>内容简介与试读</span></a>
             <button class="btn ghost" data-demo><svg class="icon"><use href="#play"/></svg>检索演示</button>
           </div>
         </div>
@@ -90,29 +91,74 @@
 
     <section id="chapters" class="wrap block preview" aria-labelledby="preview-title">
       <div class="block-head">
-        <h2 id="preview-title">在线试读</h2>
+        <h2 id="preview-title">内容简介与试读</h2>
         <button class="text-link push" data-catalog="list"><svg class="icon"><use href="#list"/></svg>全书目录</button>
       </div>
-      <div class="sample">
-        <div class="sample-copy">
-          <h3><span>第 5 章</span>长尾哈希学习</h3>
+      <div class="overview">
+        <p class="intro">本书是国内外首部系统探讨哈希学习在视频大数据表征与检索领域应用的专著。全书分为六个部分，共 13 章。</p>
+        <dl class="outline">
+          <div>
+            <dt>绪论<small>第 1 章</small></dt>
+            <dd>从视频检索的背景与问题出发，梳理视频哈希学习的基本概念、理论框架与发展脉络。</dd>
+          </div>
+          <div>
+            <dt>预备知识<small>第 2–3 章</small></dt>
+            <dd>介绍数学优化、深度神经网络、模型架构搜索与模型压缩等基础理论和支撑技术。</dd>
+          </div>
+          <div>
+            <dt>图像哈希学习<small>第 4–6 章</small></dt>
+            <dd>从不含时序信息的图像入手，介绍强约束下的离散哈希学习、长尾哈希学习，以及基于语义哈希中心的图像哈希检索。</dd>
+          </div>
+          <div>
+            <dt>视频哈希学习<small>第 7–11 章</small></dt>
+            <dd>结合时序关键帧与音频波谱，介绍双层语义 Transformer、联合声视 Transformer、联合声视 Mamba、视听多级语义神经结构搜索，以及低比特混合量化与参数高效微调。</dd>
+          </div>
+          <div>
+            <dt>视频哈希检索系统<small>第 12 章</small></dt>
+            <dd>以电影推荐系统为例，讲解如何利用视频哈希编码检索相似影片，并据此生成推荐结果。</dd>
+          </div>
+          <div>
+            <dt>结语<small>第 13 章</small></dt>
+            <dd>总结全书，展望视频哈希学习的未来发展方向。</dd>
+          </div>
+        </dl>
+        <aside class="sample" aria-labelledby="sample-title">
+          <h3 id="sample-title"><span>第 5 章</span>长尾哈希学习</h3>
           <p>如果训练集中有 500 张家猫照片，却只有 5 张雪豹照片，检索系统还能认出雪豹吗？这一章从样本数量的差距出发，讨论怎样让少见的类别也能被准确检索。</p>
+          <figure class="distribution">
+            <img src="assets/long-tail.svg" width="472" height="200" alt="示意图。24 个类别的样本数从多到少排列，家猫有 500 张，雪豹只有 5 张。">
+            <figcaption>各类别的训练图像数量（示意）</figcaption>
+          </figure>
           <div class="sample-action">
             <a class="btn primary" id="sample-link" href="https://www.tup.tsinghua.edu.cn/upload/books/yz/114540-01.pdf" target="_blank" rel="noopener">试读第 5 章<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
             <span>清华大学出版社提供<br>PDF · 30 页</span>
           </div>
+        </aside>
+        <div class="readers">
+          <p>本书配套提供<a href="#resources">开源代码</a>、数据集及实验结果，便于读者复现实验、开展算法研究与工程开发。</p>
+          <p>适合计算机视觉、多媒体检索、大数据与人工智能领域的高年级本科生、研究生、科研学者及工程技术人员阅读和参考。</p>
         </div>
-        <figure class="distribution">
-          <img src="assets/long-tail.svg" width="472" height="200" alt="示意图。24 个类别的样本数从多到少排列，家猫有 500 张，雪豹只有 5 张。">
-          <figcaption>各类别的训练图像数量（示意）</figcaption>
-        </figure>
+      </div>
+    </section>
+
+    <section id="resources" class="block">
+      <div class="wrap">
+        <div class="block-head">
+          <h2>配套资源</h2>
+          <div class="filters push" role="group" aria-label="按资源类型筛选">
+            <button aria-pressed="true" data-filter="0">全部</button>
+            <button aria-pressed="false" data-filter="3">图像哈希</button>
+            <button aria-pressed="false" data-filter="4">视频哈希</button>
+          </div>
+        </div>
+        <div id="repos"></div>
       </div>
     </section>
 
     <section id="lab" class="lab block">
       <div class="wrap">
         <div class="block-head">
-          <h2>视频哈希检索实验</h2>
+          <h2>视频哈希检索示例</h2>
           <button class="text-link push" data-demo><svg class="icon"><use href="#play"/></svg>检索原理演示</button>
         </div>
         <div class="experiment">
@@ -122,7 +168,7 @@
             <div id="queries" role="group" aria-label="选择查询画面"></div>
             <div class="query-label">查询哈希码<button id="reset-bits" class="text-link"><svg class="icon"><use href="#reset"/></svg>重置</button></div>
             <div id="query-code" role="group" aria-label="点击数字翻转对应的位"></div>
-            <p class="note">实验使用预设的 8 位编码。<button id="show-photos" aria-haspopup="dialog">照片来源</button></p>
+            <p class="note">示例使用预设的 8 位编码。<button id="show-photos" aria-haspopup="dialog">照片来源</button></p>
           </div>
           <div class="results">
             <div class="rank-title"><h3>检索结果</h3><span>按汉明距离从小到大排列</span></div>
@@ -133,17 +179,6 @@
       </div>
     </section>
 
-    <section id="resources" class="wrap block">
-      <div class="block-head">
-        <h2>配套资源</h2>
-        <div class="filters push" role="group" aria-label="按资源类型筛选">
-          <button aria-pressed="true" data-filter="0">全部</button>
-          <button aria-pressed="false" data-filter="3">图像哈希</button>
-          <button aria-pressed="false" data-filter="4">视频哈希</button>
-        </div>
-      </div>
-      <div id="repos"></div>
-    </section>
     <section id="about" class="block">
       <div class="wrap book-info">
         <a class="cover" href="https://www.tup.tsinghua.edu.cn/bookscenter/book_11454001.html" target="_blank" rel="noopener">
@@ -175,7 +210,7 @@
             <h3>陈勇<span lang="en">Yong Chen</span></h3>
             <p>多媒体检索与哈希学习</p>
           </div>
-          <p>北京邮电大学计算机学院副教授、博士生导师。获北京航空航天大学博士学位，曾在北京大学从事博士后研究，主要研究图像、文本和视频的跨模态检索。</p>
+          <p>陈勇，北京邮电大学计算机学院副教授，博士生导师，研究领域为多媒体分析与检索、持续学习、大数据管理与主动智能系统。</p>
           <div class="profiles">
             <a href="https://bupt.teacher.360eol.com/teacherBasic/preview?teacherId=27789" target="_blank" rel="noopener">北邮导师主页<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
           </div>
@@ -186,7 +221,8 @@
             <h3>张德<span lang="en">Dell Zhang</span></h3>
             <p>信息检索与数据挖掘</p>
           </div>
-          <p>获东南大学计算机科学博士学位，曾在伦敦大学伯贝克学院任教，在汤森路透实验室从事应用研究。关注如何利用机器学习组织信息、改进搜索结果。</p>
+          <p>张德博士，XSci 有限公司首席科学家，<span lang="en">Bloo-Mind</span> 有限公司 Cofounder 与 CEO，前伦敦大学 Reader。</p>
+          <a class="email" href="mailto:dell.z@ieee.org"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>dell.z@ieee.org</a>
           <div class="profiles">
             <a href="https://github.com/dell-zhang" target="_blank" rel="noopener">GitHub 个人主页<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
           </div>
@@ -195,9 +231,9 @@
           <div class="portrait"><img src="assets/authors/zhouchen-lin.webp" alt="林宙辰" width="520" height="694" loading="lazy"></div>
           <div class="identity">
             <h3>林宙辰<span lang="en">Zhouchen Lin</span></h3>
-            <p>机器学习与数值优化</p>
+            <p>机器学习与计算机视觉</p>
           </div>
-          <p>北京大学智能学院教授、ZERO 实验室负责人，获北京大学理学博士学位。研究领域包括机器学习、模式识别和计算机视觉，关注深度网络的结构设计与优化。</p>
+          <p>林宙辰，北京大学智能学院副院长、博雅特聘教授、国家杰青，研究领域为机器学习和计算机视觉。为 IAPR、IEEE、CSIG 和 CCF 的会士。</p>
           <div class="profiles">
             <a href="https://zhouchenlin.github.io/" target="_blank" rel="noopener">学术主页<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
           </div>
@@ -208,9 +244,10 @@
             <h3>李学龙<span lang="en">Xuelong Li</span></h3>
             <p>图像处理与智能光电</p>
           </div>
-          <p>中国电信人工智能研究院（TeleAI）院长。曾创建西北工业大学光电与智能研究院、中国科学院西安光机所光学影像分析与学习中心，研究图像与信号处理及成像技术。</p>
+          <p>李学龙教授，中国电信集团首席技术官、首席科学家，中国电信人工智能研究院（TeleAI）院长。</p>
+          <a class="email" href="mailto:xuelong_li@ieee.org"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>xuelong_li@ieee.org</a>
           <div class="profiles">
-            <a href="https://renshi.nwpu.edu.cn/info/1375/4602.htm" target="_blank" rel="noopener">西北工业大学简介<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            <a href="https://www.teleai.com.cn/product/AboutTeleAI_en#:~:text=Prof.%20Dr.%20Xuelong%20Li" target="_blank" rel="noopener">TeleAI 院长简介（英文）<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
           </div>
         </article>
       </div>
@@ -228,7 +265,7 @@
     <a class="publisher-toc" href="https://www.tup.tsinghua.edu.cn/bookscenter/bookcatalog?id=11454001" target="_blank" rel="noopener">在出版社官网查看详细目录<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
   </dialog>
   <dialog id="photo-sources" aria-labelledby="photo-title">
-    <div class="dialog-title"><h2 id="photo-title">实验照片来源</h2><button class="icon-btn" data-close aria-label="关闭照片来源"><svg class="icon"><use href="#close"/></svg></button></div>
+    <div class="dialog-title"><h2 id="photo-title">示例照片来源</h2><button class="icon-btn" data-close aria-label="关闭照片来源"><svg class="icon"><use href="#close"/></svg></button></div>
     <div class="photo-list">
     <p>点击照片标题可查看 Wikimedia Commons 原图。本站将照片缩小并转换为 WebP，按版面比例显示，沿用各自的许可。</p>
     <ul>
